@@ -1,0 +1,22 @@
+[
+  {
+    "pergunta": "Meu texto é enviado para algum servidor?",
+    "resposta": "Não. Todo o processamento é feito em JavaScript no seu próprio navegador. O texto não é enviado, armazenado nem compartilhado. Ao fechar a página, ele some."
+  },
+  {
+    "pergunta": "Como contar quantos caracteres tem um texto?",
+    "resposta": "Basta colar o texto na caixa. O contador mostra caracteres com e sem espaços, palavras e linhas em tempo real. É útil para respeitar limites de redes sociais, formulários, títulos e meta descriptions."
+  },
+  {
+    "pergunta": "Qual a diferença entre “Trim” e “Remover espaços extras”?",
+    "resposta": "O trim só remove espaços das pontas (começo e fim de cada linha). “Remover espaços extras” faz isso e também transforma vários espaços seguidos no meio do texto em um só."
+  },
+  {
+    "pergunta": "Espaços e quebras de linha contam como caracteres?",
+    "resposta": "Em “Caracteres”, sim. Em “Sem espaços”, espaços, tabulações e quebras de linha são ignorados."
+  },
+  {
+    "pergunta": "Funciona com acentos e emojis?",
+    "resposta": "Sim. As conversões respeitam o português (á, ç, ã…) e cada emoji conta como um caractere."
+  }
+]

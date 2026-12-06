@@ -1,27 +1,45 @@
-# Manipulador de Strings
+# Manipulador de Strings — versão Angular
 
-Ferramenta web para ajustar textos direto no navegador. Feita com HTML, CSS e JavaScript puro, sem back-end.
+Refatoração em Angular do [Manipulador de Strings](https://thiagomazzaroli.github.io/Manipulador_Strings_Web1/), que foi feito antes com HTML, CSS e JavaScript puro. As funcionalidades são as mesmas: maiúsculas/minúsculas, trim, remoção de espaços, contador de caracteres, palavras e linhas, copiar, desfazer, baixar `.txt` e limpar.
 
-## Que problema resolvo
+**Acesse:** https://thiagomazzaroli.github.io/Manipulador_Strings_Web1_refactor/
 
-Quem pesquisa no Google algo como "converter texto para maiúsculas", "contador de caracteres" ou "remover espaços do texto" cola o texto aqui, clica em um botão e copia o resultado em poucos segundos.
+## Como rodar
 
-## Funcionalidades
-
-- MAIÚSCULAS, minúsculas, Primeira Letra Maiúscula e Tipo frase
-- Trim, remover espaços extras, remover todos os espaços e remover quebras de linha
-- Contagem de caracteres (com e sem espaços), palavras e linhas em tempo real
-- Copiar, desfazer, baixar .txt e limpar
-
-## Acesse
-
-https://thiagomazzaroli.github.io/Manipulador_Strings_Web1/
+```bash
+npm install
+npm start       # http://localhost:4200
+npm run build   # gera a versão publicada em docs/
+```
 
 ## Estrutura
 
 ```
-index.html            página
-css/style.css         estilos
-js/string-utils.js    funções de manipulação de texto
-js/app.js             interação com a página
+src/app/
+  app.ts                  cabeçalho, menu, <router-outlet>, anúncio e rodapé
+  app.routes.ts           rotas: ferramenta, como-usar, duvidas
+  string-utils.ts         funções de transformação e contagem
+  texto.service.ts        estado do texto (signals), copiar e baixar
+  conteudo.service.ts     busca o conteúdo das páginas em JSON (fetch)
+  componentes/            estatisticas, transformacoes, aviso (toast)
+  paginas/                ferramenta, como-usar, duvidas
+public/dados/             funcoes.json e perguntas.json
 ```
+
+## Requisitos do desafio
+
+| Incremento | Como foi feito |
+|---|---|
+| 1. Migração | App recriado em Angular 21 com componentes standalone. A lógica de `string-utils.js` foi portada para TypeScript. |
+| 2. Componentização | Componentes reutilizáveis com `input()`/`output()`: `Estatisticas`, `Transformacoes` e `Aviso`, usados pela página `Ferramenta`. |
+| 3. Estado | `getElementById`/`.value`/`.textContent` foram trocados por **signals** no `TextoService`. As estatísticas são um `computed()`. |
+| 4. Efeitos e ciclo de vida | `effect()` controla o tempo do toast; `ngOnInit` carrega o conteúdo das páginas; `afterNextRender` reseleciona o trecho transformado. |
+| 5. Serviços e APIs | `TextoService` (Clipboard API e download) e `ConteudoService` (`fetch` + `async/await` dos JSON). |
+| 6. Navegação | Angular Router: as âncoras `#como-usar` e `#duvidas` viraram páginas. |
+| 7. Publicação | `npm run build` gera o site em `docs/`, publicado pelo GitHub Pages (Settings → Pages → Deploy from a branch → `main` / `docs`). |
+
+## Comparação com a versão em JS puro
+
+- **Antes:** 4 arquivos. O JavaScript buscava elementos no DOM e atualizava tudo à mão: contagem, botão "Desfazer", toast.
+- **Agora:** a tela é atualizada a partir do estado (signals). Cada parte da interface virou um componente, e o acesso a APIs fica em serviços. Como o texto fica no serviço, ele não se perde ao trocar de página.
+- **Custo:** o primeiro acesso baixa cerca de 69 KB (gzip) contra cerca de 9 KB da versão original, por causa do framework. Também passou a existir uma etapa de build.

@@ -1,0 +1,42 @@
+[
+  {
+    "funcao": "MAIÚSCULAS",
+    "descricao": "Converte todas as letras para maiúsculas, inclusive as acentuadas.",
+    "exemplo": { "antes": "ação", "depois": "AÇÃO" }
+  },
+  {
+    "funcao": "minúsculas",
+    "descricao": "Converte todas as letras para minúsculas.",
+    "exemplo": { "antes": "OLÁ Mundo", "depois": "olá mundo" }
+  },
+  {
+    "funcao": "Primeira Letra Maiúscula",
+    "descricao": "Deixa a inicial de cada palavra maiúscula. Conectivos como “de”, “da” e “e” ficam minúsculos.",
+    "exemplo": { "antes": "JOÃO DA SILVA", "depois": "João da Silva" }
+  },
+  {
+    "funcao": "Tipo frase",
+    "descricao": "Deixa maiúscula só a primeira letra de cada frase.",
+    "exemplo": { "antes": "OI. TUDO BEM?", "depois": "Oi. Tudo bem?" }
+  },
+  {
+    "funcao": "Trim",
+    "descricao": "Remove os espaços do começo e do fim do texto e de cada linha.",
+    "exemplo": { "antes": "␣␣olá␣␣", "depois": "olá" }
+  },
+  {
+    "funcao": "Remover espaços extras",
+    "descricao": "Troca espaços repetidos por um só, aplica o trim e junta linhas em branco repetidas.",
+    "exemplo": { "antes": "olá␣␣␣␣mundo", "depois": "olá␣mundo" }
+  },
+  {
+    "funcao": "Remover todos os espaços",
+    "descricao": "Apaga todos os espaços e tabulações. As quebras de linha continuam.",
+    "exemplo": { "antes": "123␣456␣789", "depois": "123456789" }
+  },
+  {
+    "funcao": "Remover quebras de linha",
+    "descricao": "Junta todas as linhas em um único parágrafo.",
+    "exemplo": { "antes": "linha 1↵linha 2", "depois": "linha 1 linha 2" }
+  }
+]
